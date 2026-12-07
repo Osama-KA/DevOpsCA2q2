@@ -1,0 +1,583 @@
+    1  mkdir -p ~/mergeTest
+    2  git clone git@github.com:Osama-KA/devopsProj.git ~/mergeTest/devopsProj1
+    3  cd ~/mergeTest/devopsProj1
+    4  git switch main
+    5  git fetch origin
+    6  git merge origin/ONE-V1
+    7  git merge origin/ONE-V2
+    8  git status
+    9  cat count1.sh
+   10  nano count1.sh
+   11  bash count1.sh
+   12  git add count1.sh
+   13  git commit -m "Resolve conflict and merge, keep one(1)"
+   14  git push origin main
+   15  cd ~/devopsProj
+   16  cd Y3DevOps/
+   17  cd devopsProj/
+   18  mkdir -p ~/v1-2
+   19  git clone git@github.com:Osama-KA/devopsProj.git ~/v1-2/devopsProj1
+   20  cd ~/v1-2/devopsProj1
+   21  git switch main
+   22  git switch -c TWO-V1
+   23  nano count2.sh
+   24  cat count2.sh
+   25  bash count1.sh
+   26  git add count2.sh
+   27  git commit -m "Change count2 to print TWO(2)"
+   28  git push -u origin TWO-V1
+   29  cd Y3DevOps/
+   30  cd devopsProj/
+   31  mkdir -p ~/v2-2
+   32  git clone git@github.com:Osama-KA/devopsProj.git ~/v2-2/devopsProj1
+   33  cd ~/v2-2/devopsProj1
+   34  git switch main
+   35  git switch -c TWO-V2
+   36  nano count2.sh
+   37  cat count2.sh
+   38  bash count1.sh
+   39  git add count2.sh
+   40  git commit -m "Change count2 to 2(TWO)"
+   41  git push -u origin TWO-V2
+   42  gh --version
+   43  gh auth login --hostname github.com --git-protocol https --web
+   44  gh auth setup-git
+   45  gh auth login --hostname github.com --git-protocol https --web
+   46  gh auth setup-git
+   47  gh api user --jq .login
+   48  cd Y3DevOps/
+   49  mkdir -p ~/lab6-answers
+   50  nano ~/lab6-answers/q1.sh
+   51  bash ~/lab6-answers/q1.sh
+   52  git clone https://github.com/Osama-KA/lab6.git ~/lab6
+   53  cd ~/lab6
+   54  git commit --allow-empty -m "Initialize lab6"
+   55  git branch -M main
+   56  git push -u origin main
+   57  gh repo edit Osama-KA/lab6   --default-branch main   --delete-branch-on-merge=false
+   58  nano ~/lab6-answers/q2.sh
+   59  bash ~/lab6-answers/q2.sh
+   60  gh auth login --hostname github.com --git-protocol https --web
+   61  gh auth setup-git
+   62  gh api user --jq .login
+   63  gh api user/repository_invitations   --jq '.[] | {id, repository: .repository.full_name}'
+   64  gh api --method PATCH user/repository_invitations/339367095
+   65  nano ~/lab6-answers/q3.sh
+   66  bash ~/lab6-answers/q3.sh
+   67  git clone https://github.com/YOUR_USERNAME/lab6.git ~/lab6-collab
+   68  git clone https://github.com/Osama-KA/lab6.git ~/lab6-collab
+   69  cd ~/lab6-collab
+   70  git switch main
+   71  git config user.name "Twi-cg"
+   72  git config user.email "twinnem938@gmail.com"
+   73  git commit --allow-empty -m "Test collaborator push access"
+   74  git push origin main
+   75  nano ~/lab6-answers/q4.sh
+   76  bash ~/lab6-answers/q4.sh
+   77  gh api user --jq .login
+   78  gh auth login --hostname github.com --git-protocol https --web
+   79  gh api user --jq .login
+   80  bash ~/lab6-answers/q4.sh
+   81  nano ~/lab6-answers/q5.sh
+   82  bash ~/lab6-answers/q5.sh
+   83  gh issue view 1 --repo Osama-KA/lab6
+   84  git switch main
+   85  git pull --ff-only origin main
+   86  git switch -c Q12345
+   87  cp ~/lab6-answers/q1.sh .
+   88  cp ~/lab6-answers/q2.sh .
+   89  cp ~/lab6-answers/q3.sh .
+   90  cp ~/lab6-answers/q4.sh .
+   91  cp ~/lab6-answers/q5.sh .
+   92  git add q1.sh q2.sh q3.sh q4.sh q5.sh
+   93  git commit -m "questions 1 to 5"
+   94  git push -u origin Q12345
+   95  git ls-tree --name-only HEAD
+   96  nano ~/lab6-answers/q7.sh
+   97  bash ~/lab6-answers/q7.sh
+   98  gh pr view Q12345 --repo Osama-KA/lab6
+   99  nano ~/lab6-answers/q8.sh
+  100  bash ~/lab6-answers/q8.sh
+  101  git switch main
+  102  git pull --ff-only origin main
+  103  cp ~/lab6-answers/q7.sh .
+  104  cp ~/lab6-answers/q8.sh .
+  105  git add q7.sh q8.sh
+  106  git commit -m "Add answers for questions 7 and 8"
+  107  git push origin main
+  108  git fetch origin
+  109  git ls-tree --name-only origin/main
+  110  git ls-tree --name-only origin/Q12345
+  111  ls
+  112  cd Y3DevOps
+  113  cls
+  114  clear
+  115  git remote -v
+  116  cd ..
+  117  ls
+  118  cd ca1-test/
+  119  clear
+  120  git remote -v
+  121  git status
+  122  git branch --show-current
+  123  clear
+  124  cd ..
+  125  git clone git@github.com:pearse1104/CA1-MONDAY.git ~/ca1-part1
+  126  ls
+  127  cd ca1-part1/
+  128  clear
+  129  ls
+  130  bash runme.sh
+  131  bash runme.txt
+  132  ls
+  133  cat me.txt
+  134  git remote -v
+  135  git remote add origin git@github.com:Osama-KA/devopsCA1.git
+  136  git set-url
+  137  git remote add origin git@github.com:Osama-KA/devopsCA1.git
+  138  cd ca1-test/
+  139  mkdir -p new
+  140  cd new
+  141  cp ~/ca1-part1
+  142  cp ~/ca1-part1 ~/mew
+  143  cp ~/ca1-part1 ~/new
+  144  cp --help
+  145  cp ~/ca1-part1 -t ~/new
+  146  cp ~/ca1-part1 -t ~/ca1-part1/new
+  147  git remote add origin git@github.com:Osama-KA/devopsCA1.git
+  148  mkdir -p ca1
+  149  cd ca1
+  150  cp ~/ca1-part1 -t ~/ca1
+  151  cp --help
+  152  git@github.com:Osama-KA/devopsCA1.git
+  153  git remote add origin git@github.com:Osama-KA/devopsCA1.git
+  154  git -set--url
+  155  ls
+  156  cd Y3DevOps/
+  157  ls
+  158  mkdir lab 9
+  159  cd lab 9
+  160  mkdir lab9
+  161  cd lab9
+  162  git clone
+  163  git clone git@github.com:Osama-KA/Lab9.git
+  164  git branch
+  165  ls
+  166  cd Lab9/
+  167  git branch
+  168  git status
+  169  nano validate-data.sh
+  170  bash validate-data.sh "Pearse Mccarthy" "093399333"
+  171  nano validate-data.sh
+  172  bash validate-data.sh "Pearse Mccarthy" "093399333"
+  173  bash validate-data.sh "Pearse Mccsssssarthy" "093399333"
+  174  bash validate-data.sh "Pearse Mchy" "093399334444443"
+  175  bash validate-data.sh "Pearse Mchy" "093399"
+  176  mkdir -p .github/workflows
+  177  nano .github/workflows/basictests.yml
+  178  git add .
+  179  git commit -m "add script and workflow"
+  180  git push
+  181  nano .github/workflows/basictests.yml
+  182  git add .
+  183  git commit -m "add script and workflo"
+  184  git push
+  185  git branch test
+  186  git switch test
+  187  git status
+  188  nano validate-data.sh
+  189  git add .
+  190  git commit -m "mac inc"
+  191  git push -u origin test
+  192  nano .github/workflows/basictests.yml
+  193  history > history.txt
+  194  nano history.txt
+  195  rm history.txt
+  196  history | grep "mkdir lab9"
+  197  history | tail -n 380 > history .txt
+  198  history | tail -n 380 > history.txt
+  199  nano history.txt
+  200  history | tail -n 50 > history.txt
+  201  nano history.txt
+  202  git add history.txt
+  203  git commit -m "history"
+  204  git push
+  205  git switch main
+  206  git merge test
+  207  git push
+  208  nano .github/workflows/basictests.yml
+  209  git status
+  210  git add .
+  211  git commit -m "oops"
+  212  git push
+  213  cd Y3DevOps/
+  214  git clone git@github.com:Osama-KA/lab11.git
+  215  cd lab11
+  216  ls
+  217  nano index.html
+  218  mkdir --help
+  219  mkdir -p .github/workflows
+  220  nano .github/workflow/cicd.yml
+  221  nano .github/workflows/cicd.yml
+  222  git add .
+  223  git commit -m "CICD V1"
+  224  git push
+  225  nano .github/workflows/cicd.yml
+  226  git add .
+  227  git commit -m "oops"
+  228  git push
+  229  nano index.html
+  230  git add .
+  231  git commit -m "cicd v2"
+  232  git push
+  233  nano index.html
+  234  git add .
+  235  git commit -m "cicd v3"
+  236  git push
+  237  nanp .github/workflows/bash-ci.yml
+  238  nano .github/workflows/bash-ci.yml
+  239  nano .github/workflows/cicd.yml
+  240  git add .
+  241  git commit -m "split html bash ci"
+  242  git push
+  243  nano hello.sh
+  244  git add hello.sh
+  245  git commit -m "Bash file v1"
+  246  git push
+  247  nano hello.sh
+  248  git add hello.sh
+  249  git commit -m "Bash file v1"
+  250  git commit -m "Bash file v2"
+  251  git push
+  252  nano index.html
+  253  git add indext.html
+  254  git add index.html
+  255  git commit -m "html changed"
+  256  git push
+  257  nano indext.html
+  258  nano index.html
+  259  nano hello.sh
+  260  git add .
+  261  git commit -m "edit both test"
+  262  git push
+  263  cd Y3DevOps/
+  264  mkdir lab 10
+  265  mkdir lab10
+  266  cd lab10
+  267  ls
+  268  tar xvf doc.tar
+  269  ls
+  270  cd docker-bash
+  271  ls
+  272  cat dockerfile 
+  273  cat hellow.sh
+  274  docker build -t bash .
+  275  cd ..
+  276  ls
+  277  cd docker-your-bash/
+  278  ls
+  279  nano dockerfile
+  280  docker build -t ur-bash .
+  281  docker run -t ur-bash
+  282  ls
+  283  cat urhellow.sh 
+  284  docker images
+  285  cd ..
+  286  ls
+  287  cd docker-py2test/
+  288  ls
+  289  cat dockerfile
+  290  docker build -t py2test
+  291  docker build -t py2test .
+  292  docker run -t py2test
+  293  cd ..
+  294  ls
+  295  cd docker-py3test/
+  296  ls
+  297  nano dockerfile
+  298  docker build -t py3test .
+  299  nano dockerfile
+  300  docker build -t py3test .
+  301  docker run -t py3test
+  302  docker ps
+  303  docker ps -a
+  304  docker images
+  305  docker rm 68b
+  306  docker ps -a
+  307  docker rm 47
+  308  docker rm 2
+  309  docker ps -a
+  310  cd Y3DevOps/
+  311  cd lab10
+  312  cd Y3DevOps/
+  313  cd lab10
+  314  cd Y3DevOps/
+  315  cd lab10
+  316  docker ps -a
+  317  docker start 3b
+  318  cd Y3DevOps/
+  319  gh repo create practice --public --clone
+  320  cd practice
+  321  echo 'echo "version 1"' > hello.sh
+  322  ls
+  323  git add.
+  324  git add .
+  325  git commit -m "v1"
+  326  echo 'echo "version 2"' >> hello.sh
+  327  git commit -am "v2"
+  328  echo 'echo "version 3"' >> hello.sh
+  329  git commit -am "v3"
+  330  git push
+  331  git status
+  332  git branch -b master main
+  333  git switch main
+  334  git branch -m master main
+  335  git status
+  336  git push
+  337  git push -u origin main
+  338  git log --oneline
+  339  git tag v1 c22b393
+  340  git tag v3
+  341  git push origin --tags
+  342  git switch -c tag-test v1
+  343  git log --oneline
+  344  cat hello.sh
+  345  git push -u origin tag-test
+  346  git branch -a
+  347  git remote -v
+  348  git switch main
+  349  git branch
+  350  git push origin --delete tag-test
+  351  git branch -a
+  352  git remote -v
+  353  git switch main
+  354  git branch -d tag-test
+  355  git branch
+  356  git branch -D tag-test
+  357  git branch -a
+  358  git switch -c fix-a
+  359  nano hello.sh
+  360  git commit -am "fix-a"
+  361  git switch main
+  362  git switch -c fix-b
+  363  nano hello.sh
+  364  git commit -am "fix-b"
+  365  git switch main
+  366  git merge fix-a
+  367  git merge fix-b
+  368  git merge --abort
+  369  cat hello.sh
+  370  git merge fix-b
+  371  nano hello.sh
+  372  git add hello.sh
+  373  git commit -m "resolve conflict"
+  374  git push
+  375  git config --global init.defaultBranch main
+  376  git switch -c scratch
+  377  echo 'echo "scratch"' >> hello.sh
+  378  git commit -am "scratch work"
+  379  git switch  main
+  380  git branch -d scratch
+  381  git branch -D scratch
+  382  git config --global user.name "Osama Alobaid"
+  383  git config --global user.email "osama.school183@gmail.com"
+  384  git config --global init.defaultBranch main
+  385  git config --global pull.rebase false
+  386  git config --global core.editor nano
+  387  cd Y3DevOps/
+  388  gh repo create mock --public --clone
+  389  cd mock
+  390  nano check.sh
+  391  mkdir .github/workflows
+  392  mkdir /.github/workflows
+  393  nano .github/workflows/ci.yml
+  394  mkdir .github
+  395  cd .github
+  396  mkdir workflows
+  397  cd workflows
+  398  cd ..
+  399  nano .github/workflows/ci.yml
+  400  git add .
+  401  git commit -m "first"
+  402  git push -u origin
+  403  git branch -m main
+  404  git push -u origin main
+  405  nano check.sh
+  406  git commit -m "second"
+  407  git add .
+  408  git commit -m "second"
+  409  git push
+  410  nano check.sh
+  411  git commit -m "mock v2"
+  412  git commit -am "mock v2"
+  413  git push
+  414  git switch -c dev
+  415  git status
+  416  nano .github/workflows/ci.yml
+  417  git commit -am "branch work
+  418  git commit -am "branch work"
+  419  git push -u origin dev
+  420  nano .github/workflows/ci.yml
+  421  git commit -am "branch work 2"
+  422  git push
+  423  git log --online
+  424  git log --oneline
+  425  git tag v1
+  426  git tag --help
+  427  git push origin v1
+  428  git switch main
+  429  git merge dev
+  430  git push
+  431  cd ..
+  432  gh create repo mock2 --public --clone
+  433  gh repo create mock2 --public --clone
+  434  mkdir site
+  435  cd site
+  436  nano index.html
+  437  cd ..
+  438  mkdir .github/workflows
+  439  mkdir
+  440  mkdir --help
+  441  mkdir .github
+  442  cd .github/
+  443  mkdir workflows
+  444  cd workflows
+  445  cd ..
+  446  cd mock 2
+  447  cd mock2
+  448  mkdir site
+  449  cd site
+  450  nano index.html
+  451  cd ..
+  452  mkdir .github
+  453  cd .github/
+  454  mkdir workflows
+  455  cd workflows
+  456  cd ..
+  457  nano .github/workflows/pages.yml
+  458  git commit -am "site v1"
+  459  git add .
+  460  git commit -am "site v1"
+  461  git push -u origin main
+  462  nano .github/workflows/pages.yml
+  463  nano index.html
+  464  ls
+  465  nano .github/workflows/pages.yml
+  466  nano index.html
+  467  nano site/index.html
+  468  git add .
+  469  git commit -m "site v2"
+  470  git push
+  471  nano .github/workflows/pages.yml
+  472  git commit -m "site v2 oops"
+  473  git add .
+  474  git commit -m "site v2 oops"
+  475  git push
+  476  nano site/index.html
+  477  git add .
+  478  git commit -m "site v2 oopsie v2"
+  479  git push
+  480  git switch -c title-a
+  481  git switch main
+  482  git switch -c title-b
+  483  nano site/index.html
+  484  git switch main
+  485  git switch title-a
+  486  nano site/index.html
+  487  git add .
+  488  git commit -m "you heard"
+  489  git push -u origin a
+  490  git push -u origin title-a
+  491  git switch main
+  492  git switch title-b
+  493  nano site/index.html 
+  494  git commit -m "yurrp"
+  495  git add .
+  496  git commit -m "yurrp"
+  497  git push -u origin title-b
+  498  git pull
+  499  git tag
+  500  ls
+  501  mkdir ca2
+  502  cd ca2
+  503  git clone git@github.com:pearse1104/DevOpsCA2q1
+  504  ls
+  505  cd DevOpsCA2q1/
+  506  ls
+  507  git remote set-url origin git@github.com:Osama-KA/DevOpsCA2q1.git
+  508  git remote -v
+  509  mkdir .github
+  510  cd .github
+  511  mkdir workflows
+  512  cd workflows
+  513  cd ..
+  514  nano cicd.yml
+  515  nano .github/workflows/cicd.yml
+  516  rm cicd.yml
+  517  ls
+  518  nano .github/workflows/cicd.yml
+  519  nano index.html 
+  520  git add .
+  521  git status
+  522  git push -u origin main
+  523  nano .github/workflows/cicd.yml
+  524  ls
+  525  nano index.html 
+  526  git add .
+  527  git status
+  528  git commit -m "second"
+  529  git push
+  530  whoami > Me.txt
+  531  history > History.txt
+  532  ls
+  533  git add .
+  534  git commit -m "history and whoami"
+  535  git push
+  536  clear
+  537  cd ..
+  538  git clone git@github.com:pearse1104/DevOpsCA2q2
+  539  ls
+  540  cd DevOpsCA2q2
+  541  ls
+  542  git remote set-url origin git@github.com:Osama-KA/DevOpsCA2q2.git
+  543  git remote -v
+  544  mkdir .github
+  545  cd .github
+  546  mkdir workflows
+  547  cd workflows/
+  548  cd ..
+  549  nano bash-ci.yml 
+  550  nano .github/workflows/bash-ci.yml
+  551  rm bash-ci.yml 
+  552  ls
+  553  nano .github/workflows/bash-ci.yml
+  554  nano hello.sh 
+  555  nano index.html
+  556  git add .
+  557  git status
+  558  git commit -m "first commit"
+  559  git push -u origin main
+  560  nano hello.sh
+  561  git add hello.sh
+  562  git commit -m "fix bash"
+  563  git push
+  564  nano .github/workflows/bash-ci.yml
+  565  git switch -c BASH-CI
+  566  nano hello.sh 
+  567  git add hello.sh
+  568  git commit -m "branch edit testing ci"
+  569  git push -u origin BASH-CI
+  570  nano .github/workflows/bash-ci.yml
+  571  git add hello.sh
+  572  git status
+  573  nano hello.sh 
+  574  git status
+  575  git add .
+  576  git commit -m "Testing branch ci v2"
+  577  git push
+  578  git switch main
+  579  git branch -a
+  580  git pull
+  581  git branch -a
+  582  whoami > Me.txt
+  583  history > History.txt
