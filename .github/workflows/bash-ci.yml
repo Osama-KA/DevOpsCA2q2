@@ -2,7 +2,8 @@ name: devops ca2 Bash CI pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - BASH-CI
     paths:
       - '**.sh'
 
